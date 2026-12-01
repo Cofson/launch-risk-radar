@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {json} from '../src/discovery.js';
+test('429 retry honors short retry-after',async()=>{let n=0,delays=[];const data=await json('https://example.org',{get:async()=>++n===1?{ok:false,status:429,headers:{get:()=> '1'}}:{ok:true,json:async()=>({success:true})},sleep:async d=>delays.push(d)});assert.equal(n,2);assert.deepEqual(delays,[1000]);assert.equal(data.success,true)});
+test('unrecoverable errors are not retried',async()=>{let n=0;await assert.rejects(json('https://example.org',{get:async()=>{n++;return {ok:false,status:401}},sleep:async()=>{}}),/401/);assert.equal(n,1)});
+test('429 after retry budget rejects instead of looping',async()=>{let n=0;await assert.rejects(json('https://example.org',{get:async()=>{n++;return {ok:false,status:429,headers:{get:()=>null}}},sleep:async()=>{}}),/429/);assert.equal(n,2)});

@@ -1,0 +1,24 @@
+name: CI (fails closed until reviewed lockfile is committed)
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Reproducible install (requires committed lockfile)
+        run: npm ci --ignore-scripts --no-fund
+      - run: npm run release:gate
+      - run: npm run check:public
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+      - run: node --check src/server.js
+      - name: Scan Git history for credentials
+        run: docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.24.2 git --source=/repo --redact --exit-code 1
