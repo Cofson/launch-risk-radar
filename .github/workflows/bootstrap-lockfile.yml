@@ -16,7 +16,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund
       - run: npm run release:gate
       - run: npm audit --omit=dev --audit-level=high
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: verified-package-lock
           path: package-lock.json
