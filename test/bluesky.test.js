@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseSocialPosts,blueskyHints} from '../src/bluesky.js';
+const mint='9LuwgFQemAoV9rgVBBtwbRSxBmamcRRbysEK8yL2pump';
+test('social hints require explicit mint and fresh post timestamp',()=>{const now=Date.parse('2026-11-30T20:00:00Z');const x=parseSocialPosts({posts:[{record:{text:'Maybe '+mint,createdAt:'2026-11-30T19:59:00Z'}},{record:{text:'old '+mint,createdAt:'2026-11-28T19:59:00Z'}}]},now);assert.equal(x.length,1);assert.equal(x[0].source,'Bluesky public search')});
+test('social endpoint uses public API and parses posts',async()=>{const now=Date.parse('2026-11-30T20:00:00Z');const x=await blueskyHints(async url=>{assert.match(url,/api.bsky.app/);return {ok:true,json:async()=>({posts:[{record:{text:mint,createdAt:'2026-11-30T19:59:00Z'}}]})}},now);assert.equal(x.length,1)});

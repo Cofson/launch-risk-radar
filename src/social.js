@@ -1,0 +1,3 @@
+import {json} from './discovery.js';
+// Optional operator-provided public-source adapter. Mentions are discovery hints, not organic confirmation.
+export async function socialHints(){if(!process.env.SOCIAL_FEED_URL)return [];const r=await json(process.env.SOCIAL_FEED_URL);if(!Array.isArray(r))throw Error('Social feed must be an array');return r.filter(x=>['solana','base','bsc','ethereum'].includes(x.chain)&&typeof x.mint==='string'&&(x.chain==='solana'?/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x.mint):/^0x[0-9a-fA-F]{40}$/.test(x.mint))&&Number.isFinite(Date.parse(x.time))&&Date.now()-Date.parse(x.time)>=0&&Date.now()-Date.parse(x.time)<3600000).slice(0,100).map(x=>({chain:x.chain,mint:x.mint,time:x.time}));}

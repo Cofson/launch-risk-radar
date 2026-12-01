@@ -1,0 +1,32 @@
+# Secrets and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Dependencies / build / local state
+node_modules/
+.npm/
+.cache/
+coverage/
+dist/
+build/
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+logs/
+*.pid
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

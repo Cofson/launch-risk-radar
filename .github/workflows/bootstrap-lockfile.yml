@@ -1,0 +1,23 @@
+name: Prepare reviewed dependency lockfile
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate genuine npm lockfile from registry
+        run: npm install --package-lock-only --ignore-scripts --no-fund
+      - run: npm ci --ignore-scripts --no-fund
+      - run: npm run release:gate
+      - run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-package-lock
+          path: package-lock.json
+          retention-days: 7
