@@ -21,4 +21,4 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: node --check src/server.js
       - name: Scan Git history for credentials
-        run: docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.24.2 git --source=/repo --redact --exit-code 1
+        run: docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.24.2 git /repo --redact --exit-code 1

@@ -1,0 +1,9 @@
+# Gitleaks config: default rules plus a narrow allowlist for one known test fixture.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Dummy EVM contract address used as a test fixture (not a credential)"
+condition = "AND"
+regexes = ['''^0x1234567890abcdef1234567890abcdef12345678$''']
+paths = ['''^test/evm-forensics\.test\.js$''']
