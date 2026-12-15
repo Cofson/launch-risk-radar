@@ -66,6 +66,18 @@ Create your own Neon/Postgres database and store its connection string in a priv
 - Alerts include exact mint and separate pool, immutable MC baseline, liquidity and invalidation context. No trades executed. No routine negative / “nothing found” Telegram notifications.
 - **Backtests:** only observed tokens can enter “missed 10×” lists; these are not confirmed tradable gains. No completeness claim over all launches.
 
+### CSV export
+
+`GET /api/export.csv` downloads the observed outcome report, behind the same HTTP Basic Auth as the dashboard:
+
+```bash
+curl -u "radar:$DASHBOARD_PASSWORD" -o outcomes.csv http://127.0.0.1:3000/api/export.csv
+```
+
+One row per observed token/pool pair whose first observed MC was $5k–$30k, highest multiple first. Columns: `chain`, `mint`, `pool`, `first_seen` (ISO 8601, UTC), `first_mc`, `first_alert_mc`, `peak_mc`, `multiple` (peak MC / first MC), `outcome`.
+
+Missing values are empty, including `first_seen` for pools first observed before this field was recorded. Text values starting with `=`, `+`, `-` or `@` are prefixed with `'` so spreadsheets do not run them as formulas. Multiples are observed MC ratios, not realized or tradable returns.
+
 ### Config
 
 | Variable | Purpose |
