@@ -2,7 +2,7 @@
 
 This is an experimental research application; it has **not** received an independent security audit. No trading or investment safety is guaranteed.
 
-Please use **GitHub Security → Advisories → Report a vulnerability** for private disclosure after the repository owner enables **Private vulnerability reporting** in Settings → Code security and analysis. Until that is enabled, do not disclose vulnerabilities via public issues; contact the maintainer through a pre-agreed private channel. Never open issues or pull requests with credentials, wallet secrets, bot tokens or personal financial information.
+Report vulnerabilities privately through GitHub: on the repository page, open **Security → Report a vulnerability**. Do not disclose them in public issues. Never open issues or pull requests with credentials, wallet secrets, bot tokens or personal financial information.
 
 - Keep the dashboard behind HTTPS; set a unique high-entropy password.
 - Store database connection URIs, API tokens and bot/chat identifiers only in environment secrets. Do not commit `.env` or local application state.
