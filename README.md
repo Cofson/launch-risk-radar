@@ -116,4 +116,4 @@ spec-council and noetivus also work together: spec-council estimates a build, no
 
 ## License
 
-[MIT](LICENSE). See also [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md) and the [release notes](docs/RELEASE_NOTES.md). Built by [Filip Dimitrijević](https://github.com/Cofson).
+[Apache-2.0](LICENSE). Earlier commits were published under the MIT License and remain available under those terms. See also [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md) and the [release notes](docs/RELEASE_NOTES.md). Built by [Filip Dimitrijević](https://github.com/Cofson).

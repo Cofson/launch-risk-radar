@@ -1,5 +1,7 @@
 # Release candidate notes
 
+**License:** changed from MIT to Apache-2.0 on 26 December 2026. Earlier commits remain available under MIT.
+
 Notes written for each release candidate, moved here from the README. They describe the state at the time; the [README](../README.md) has the current one.
 
 ## RC.4 corrections

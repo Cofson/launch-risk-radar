@@ -1,7 +1,7 @@
 # Deployment checklist (Railway + Neon)
 
 ## Pre-deploy
-- [ ] Source in user-controlled GitHub repository (public if MIT open source)
+- [ ] Source in user-controlled GitHub repository (public if open source)
 - [ ] Railway service connected to GitHub repo; one worker replica
 - [ ] Neon database URI stored in `DATABASE_URL` Railway variable (never in Git)
 - [ ] `DASHBOARD_PASSWORD` set; use `HOST=0.0.0.0`
