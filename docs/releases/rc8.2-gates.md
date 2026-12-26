@@ -1,5 +1,7 @@
 # RC.8.2 release verification (2026-12-01)
 
+> Record from 1 December 2026. Since then `package-lock.json` was generated and committed, CI passes, and the lockfile workflow mentioned below was removed.
+
 ## Verified in this environment
 
 - Source unpacked and exercised using Node.js 22, all built-in tests passed.

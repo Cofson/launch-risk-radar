@@ -1,4 +1,4 @@
-name: CI (fails closed until reviewed lockfile is committed)
+name: CI
 on: [push, pull_request]
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Reproducible install (requires committed lockfile)
+      - name: Reproducible install
         run: npm ci --ignore-scripts --no-fund
       - run: npm run release:gate
       - run: npm run check:public

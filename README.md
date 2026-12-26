@@ -1,5 +1,7 @@
 # Launch Risk Radar
 
+[![tests](https://github.com/Cofson/launch-risk-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/Cofson/launch-risk-radar/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 Self-hosted research scanner for new token launches: it discovers new pools, collects the risk evidence that public sources offer, and records what happened next. **Not a trading bot and not financial advice.**
 
 > **The question it answers:** What is known, and not known, about this new token?
