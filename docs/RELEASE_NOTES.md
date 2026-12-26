@@ -1,0 +1,42 @@
+# Release candidate notes
+
+**License:** changed from MIT to Apache-2.0 on 26 December 2026. Earlier commits remain available under MIT.
+
+Notes written for each release candidate, moved here from the README. They describe the state at the time; the [README](../README.md) has the current one.
+
+## RC.4 corrections
+
+- GitHub CI now installs npm dependencies before running tests; check syntax also.
+- `GET /livez` returns process liveness independent of data-source outages; `/healthz` remains market-scanner freshness readiness. Docker and Railway use `/livez` so provider rate limits do not trigger restart loops.
+- Telegram emits a first actionable signal or **severity upgrade only**, never a routine repeat or downgrade. The immutable first-alert market cap is retained across upgrades. Notifications with missing credentials do not burn retry attempts.
+- Recent-only trade pages no longer claim complete five-minute flow; no qualifying net-flow momentum can be derived from incomplete window coverage.
+- Existing external StonkFun and social adapters only operate with a user-operated, lawfully obtained HTTPS feed; no source coverage is claimed without it.
+- Never promote the RC to production without an authenticated end-to-end run; beta versions may still have provider-coverage gaps.
+
+## RC.5: Manual scan and monitoring
+
+The protected dashboard contains **Scan now**. It sends `POST /api/scan` to the server, which starts the same real source-discovery + enrichment pipeline as the scheduled worker. The button **does not** trade or manufacture signals. Responses: 202 started, 409 if already running, 429 if clicked again within 20 seconds. The API is protected by dashboard Basic Auth and cross-site origin checks. The status and latest runs appear on the dashboard.
+
+Seven-day monitoring starts when the Node service first runs and the start timestamp is persisted. The dashboard displays elapsed time, known successful/failed runs, observed alerts and a seven-day completion indicator. Run records are capped at 200 and **do not prove uptime**; monitoring a full seven days requires a running deployment and independent uptime checks. No routine Telegram health messages are sent.
+
+StonkFun's official public `/api/v2/launches/recent` source is queried on each scan (provider may return degraded or rate-limit). `BLUESKY_ENABLED=1` enables a public Bluesky search for fresh public posts with possible mint addresses. These are only discovery hints; coordinated shills do not count as independent positive signals. GoPlus Solana security enrichment is also attempted when enabled. Unknown pool-lock/deployer-bundle checks are never called safe.
+
+## RC.7 — targeted LP / deployer / transaction-cohort forensics
+
+The Node.js worker is the **full radar scanner application**, not the smaller Railway provider monitor. Its job is to run every 60 seconds while its host is running; it discovers tokens, follows liquidity/market-cap snapshots, enriches candidates, applies conservative safety gates, stores state in PostgreSQL and only sends new positive, authenticated Telegram alerts. It includes a password-protected dashboard with a real `Scan now` endpoint.
+
+New evidence modules: `src/forensics.js` (pool-specific Rugcheck market match, creator launch/rug indicators, Solana RPC pool transaction sample + same-slot and common-funding **heuristics**) and `src/evm-forensics.js` (optional Etherscan V2 contract-creator and bounded native transaction sample). These deliberately do **not** certify LP permanence, ultimate beneficial wallet ownership, first-block bundling or tradeability. Same-slot transactions are not proof of Jito bundles. Missing, mismatched or throttled provider evidence stays UNKNOWN. Critical adverse evidence prevents alerts; a token is never marked BUY solely because provider flags look clean.
+
+For Solana, configure a **dedicated** `SOLANA_RPC_URL` and set `SOLANA_COHORT_ENABLED=1` to enable RPC cohort sampling. The public Solana endpoint is commonly rate-limited, so the default is off. `COHORT_TX_LIMIT` limits sampled parsed transactions; `MAX_FORENSICS_PER_SCAN` limits the number of examined pools in a scan. `RUGCHECK_ENABLED=1` is required for Rugcheck pool and creator hints. On EVM chains, provide `ETHERSCAN_API_KEY` for the optional contract-creator and native-history enrichment. Coverage depends on provider access and rate limits, which are recorded in scan errors.
+
+**Source limits:** direct Facebook comments and private Telegram group data are not monitored without authorized data access. Etherscan/Rugcheck/GoPlus evidence is third-party and may be unavailable. No financial or automated trading instructions are executed.
+
+## RC.8.2 release safety notes
+- **LP units:** Rugcheck `lpLockedPct` and `lpBurnedPct` are interpreted as **0–100 percentage points**; 1 means 1%. Unknown/invalid unit data is not safety verification.
+- **Watch-only:** security enrichment is incomplete, so PRE-BUY/BUY do not unlock in regular operation. Market-cap multiples are observed samples, not realizable trading returns.
+- **Coverage:** GeckoTerminal rotates over four networks every minute when SCAN_MS=60000 (about four minutes between checks per chain, with best-effort API coverage); the 60-second loop does **not** mean every launch is detected within 60 seconds. Pre-DEX pool visibility is incomplete.
+- **Hosted deployment:** the public source is not automatically the code running in any existing Railway functions. Deploy and validate the Node service separately.
+- **Telegram:** unsent signals older than five minutes are never replayed after a bot is configured. Rotate previously exposed bot tokens prior to any use.
+- **Lockfile:** `package-lock.json` is committed, and CI and Docker use `npm ci`.
+
+See [RC.8.1](../RELEASE_GATES_RC8_1.md) and [RC.8.2](../RELEASE_GATES_RC8_2.md) release gates.

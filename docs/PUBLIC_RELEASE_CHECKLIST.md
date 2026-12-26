@@ -8,7 +8,7 @@ Before making a repository public:
 - [ ] Verify no Telegram bot token, shared scanner secret, dashboard password, Neon connection URI, RPC API key or private wallet credential is in tracked files or Git history.
 - [ ] Rotate any secrets that may have been exposed **before** uploading, including tokens previously pasted in chat. Source cleanup does not rotate credentials.
 - [ ] Enable GitHub secret scanning / push protection where available and restrict repository write access.
-- [ ] Confirm MIT licensing is intentional. MIT permits commercial redistribution and hosted reuse.
+- [ ] Confirm Apache-2.0 licensing is intentional. It permits commercial redistribution and hosted reuse.
 - [ ] Label the release as experimental / research, not an audited signal or profitable trading system.
 - [ ] Perform real-world provider coverage, auth, rate-limit and alert-delivery tests before publishing a stable release.
 
