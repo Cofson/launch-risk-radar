@@ -8,7 +8,7 @@ Self-hosted research scanner for new token launches: it discovers new pools, col
 >
 > Part of a [set of open-source tools](https://github.com/Cofson) for checking the work before you trust it.
 
-**Status:** release candidate (1.0.0-rc.8.2). The automated tests pass. Live market APIs, Telegram delivery, recovery after a database restart and long-running uptime have not been verified end to end, so do not treat it as stable.
+**Status:** release candidate (1.0.0-rc.8.3). The automated tests pass. Live market APIs, Telegram delivery, recovery after a database restart and long-running uptime have not been verified end to end, so do not treat it as stable.
 
 ![Launch Risk Radar dashboard with four invented tokens: signal, market cap, liquidity and forensics, where missing evidence shows as unknown](docs/images/dashboard.png)
 

@@ -40,3 +40,9 @@ For Solana, configure a **dedicated** `SOLANA_RPC_URL` and set `SOLANA_COHORT_EN
 - **Lockfile:** `package-lock.json` is committed, and CI and Docker use `npm ci`.
 
 See [RC.8.1](history/releases/rc8.1-gates.md) and [RC.8.2](history/releases/rc8.2-gates.md) release gates.
+
+## RC.8.3
+
+- The dashboard shows the released version. RC.8.2 was labeled RC.8.1 on screen.
+- The README shows the dashboard with invented tokens.
+- CI actions updated. No change to discovery, scoring or alerts.
