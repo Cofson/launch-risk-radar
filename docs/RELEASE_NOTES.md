@@ -39,4 +39,4 @@ For Solana, configure a **dedicated** `SOLANA_RPC_URL` and set `SOLANA_COHORT_EN
 - **Telegram:** unsent signals older than five minutes are never replayed after a bot is configured. Rotate previously exposed bot tokens prior to any use.
 - **Lockfile:** `package-lock.json` is committed, and CI and Docker use `npm ci`.
 
-See [RC.8.1](releases/rc8.1-gates.md) and [RC.8.2](releases/rc8.2-gates.md) release gates.
+See [RC.8.1](history/releases/rc8.1-gates.md) and [RC.8.2](history/releases/rc8.2-gates.md) release gates.
