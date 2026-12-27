@@ -52,4 +52,4 @@ The radar alerts on a first qualifying signal or a severity upgrade. It sends no
 - The app collects public mint/pool metadata and optional public transaction signer addresses; it does not track users of this dashboard. Keep DB private.
 - Missing feed data is explicitly unknown, never zero/secure; do not interpret a passing unit test as validation of third-party data accuracy.
 - Optional GoPlus and other providers may impose rate limits, authentication, or charges. Observe their terms.
-- GitHub Actions runs public-release checks and tests on pushes. `.gitignore` excludes secrets/state. Open a PR with tests when adding feeds. See [PUBLIC_RELEASE_CHECKLIST.md](PUBLIC_RELEASE_CHECKLIST.md).
+- GitHub Actions runs public-release checks and tests on pushes. `.gitignore` excludes secrets/state. Open a PR with tests when adding feeds. See [PUBLIC_RELEASE_CHECKLIST.md](history/PUBLIC_RELEASE_CHECKLIST.md).

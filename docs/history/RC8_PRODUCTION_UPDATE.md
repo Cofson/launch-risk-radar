@@ -20,4 +20,4 @@ The repository contains a self-hosted Node.js scanner with a dashboard. An opera
 - For 60-second scans use a persistent process; Railway cron functions have a separate minimum interval.
 - Production readiness requires an independent security review and seven days of actual measurement. Unit tests alone do not establish uptime or financial accuracy.
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for account-agnostic deployment instructions.
+See [DEPLOYMENT.md](../DEPLOYMENT.md) for account-agnostic deployment instructions.
