@@ -10,6 +10,10 @@ Self-hosted research scanner for new token launches: it discovers new pools, col
 
 **Status:** release candidate (1.0.0-rc.8.2). The automated tests pass. Live market APIs, Telegram delivery, recovery after a database restart and long-running uptime have not been verified end to end, so do not treat it as stable.
 
+![Launch Risk Radar dashboard with four invented tokens: signal, market cap, liquidity and forensics, where missing evidence shows as unknown](docs/images/dashboard.png)
+
+*The dashboard with invented tokens, not market data.*
+
 ```mermaid
 flowchart LR
     A[New pools and launch hints<br/>DexScreener · GeckoTerminal · optional feeds] --> B[Snapshots<br/>market cap · liquidity · trades]
