@@ -22,7 +22,7 @@ body:
     id: versions
     attributes:
       label: "Version, Node.js version and storage"
-      placeholder: "1.0.0-rc.8.2, Node.js 22, local JSON or PostgreSQL"
+      placeholder: "1.0.0-rc.8.3, Node.js 22, local JSON or PostgreSQL"
     validations:
       required: true
   - type: textarea
