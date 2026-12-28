@@ -89,12 +89,14 @@ Missing values are empty, including `first_seen` for pools first observed before
 
 ## Source layout
 
-`src/server.js` worker + HTTP API; `discovery.js`, `launch.js`, `feeds.js`, `social.js` discovery; `intelligence.js`, `wallet.js`, `security.js`, `risk.js`, `provider.js` risk/data; `analytics.js`, `engine.js` signals; `alerts.js`, `telegram.js` delivery; `store.js`, `health.js` state/operations; `public/index.html` dashboard; `test/` automated tests.
+`src/server.js` worker + HTTP API; `discovery.js`, `launch.js`, `feeds.js`, `social.js` discovery; `watchlist.js` choice of tokens per scan; `liquidity.js` drained-pool check; `intelligence.js`, `wallet.js`, `security.js`, `risk.js`, `provider.js` risk/data; `analytics.js`, `engine.js` signals; `alerts.js`, `telegram.js` delivery; `store.js`, `health.js` state/operations; `public/index.html` dashboard; `test/` automated tests.
 
 ## Limits
 
 - **Coverage is incomplete.** GeckoTerminal checks rotate over four networks, so a chain is checked about every four minutes at the default interval. Launches can be missed.
 - **Evidence is third-party.** Provider flags do not prove that liquidity is locked, that wallets are unrelated or that a token can be sold.
+- **At most 180 tokens per chain are checked in one scan.** Pools younger than an hour and new launches go first; older ones take turns, so they are sampled less often.
+- **A shown price is not a sale.** When liquidity falls below 20% of its recorded high, the token is marked `LIQUIDITY GONE`, cannot raise an alert, and later prices no longer raise its peak.
 - **Same-slot transactions are a hint,** not proof of a bundle.
 - **No social scraping.** Private Telegram groups and Facebook comments are not monitored.
 - **This source is not a hosted service.** The feed monitor under `railway/` is separate and does not run the scanner.
