@@ -46,3 +46,10 @@ See [RC.8.1](history/releases/rc8.1-gates.md) and [RC.8.2](history/releases/rc8.
 - The dashboard shows the released version. RC.8.2 was labeled RC.8.1 on screen.
 - The README shows the dashboard with invented tokens.
 - CI actions updated. No change to discovery, scoring or alerts.
+
+## Unreleased
+
+- **New launches were dropped once 180 tokens were tracked on a chain.** Older tokens took every place, so a new one was seen once and never compared. Pools younger than an hour and unseen launches now go first, and older tokens take turns.
+- **Drained pools no longer count as gains.** A pool can show a high price after its liquidity is gone. Such a price no longer raises the observed peak, so it cannot create a false 10x in the outcome report or the CSV export.
+- **New warning:** `LIQUIDITY GONE`, or `PRICE SHOWN, LIQUIDITY GONE`, when liquidity is below 20% of its high in the stored samples (up to 24 hours) and that high was at least $3,000. It counts as a critical risk and blocks alerts.
+- Peaks stored before this change are not corrected. They leave the state after seven days without an observation, except for tokens that raised an alert.
