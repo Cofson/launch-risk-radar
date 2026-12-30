@@ -53,3 +53,10 @@ See [RC.8.1](history/releases/rc8.1-gates.md) and [RC.8.2](history/releases/rc8.
 - **Drained pools no longer count as gains.** A pool can show a high price after its liquidity is gone. Such a price no longer raises the observed peak, so it cannot create a false 10x in the outcome report or the CSV export.
 - **New warning:** `LIQUIDITY GONE`, or `PRICE SHOWN, LIQUIDITY GONE`, when liquidity is below 20% of its high in the stored samples (up to 24 hours) and that high was at least $3,000. It counts as a critical risk and blocks alerts.
 - Peaks stored before this change are not corrected. They leave the state after seven days without an observation, except for tokens that raised an alert.
+- **New warning:** `PRICE NOT BACKED BY LIQUIDITY`, when the price jumps 20 times or more between two snapshots and liquidity is below a fifth of what a constant-product pool would show. The mark stays until the price is back below five times the level it jumped from. It blocks alerts and does not raise the observed peak.
+- A price seen while the pool has less than $3,000 of liquidity no longer raises the observed peak.
+- Marks now outlast the 24 hours of stored samples.
+- **Trade flow of new pools can be complete.** The provider returns the last 300 trades of 24 hours. A page that is not full is the whole history of a pool younger than a day, so its net flow is known. Before, a pool younger than ten minutes never had a known net flow.
+- **Net-flow growth has a second baseline.** When the previous scan had no complete flow, the five minutes before the current window are used, from the same reply.
+- **Fewer wasted requests.** On Solana, trades are requested only when liquidity has just grown by 12% or more, because no signal is possible without it unless `INTELLIGENCE_URL` is set. Such tokens may exceed `MAX_ENRICH_PER_SCAN` by up to four.
+- These changes make Solana signals more likely. They do not make them profitable.
